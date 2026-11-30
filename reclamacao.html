@@ -10,7 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <!-- Css -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
   <link rel="stylesheet" href="reclamacao.css">
+  <link rel="stylesheet" href="mapa.css">
 </head>
 <body>
 
@@ -99,6 +101,18 @@
           <p class="erro" hidden>Selecione o bairro.</p>
         </div>
 
+        <div class="campo" id="campo-mapa">
+          <span class="label">Local no mapa <small>(opcional)</small></span>
+          <p class="dica-foto" id="mapa-texto">Marque no mapa o local aproximado do problema.</p>
+          <button type="button" class="btn-mapa" id="btn-mapa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span id="btn-mapa-texto">Escolher no mapa</span>
+          </button>
+          <button type="button" class="link-remover" id="btn-mapa-remover" hidden>Remover local</button>
+          <input type="hidden" name="latitude" id="latitude">
+          <input type="hidden" name="longitude" id="longitude">
+        </div>
+
         <div class="campo">
           <label for="rua">Rua</label>
           <input type="text" id="rua" name="rua" placeholder="Rua">
@@ -157,7 +171,7 @@
         <!-- Tipo de reclamação -->
         <div class="opcao">
           <label class="check">
-            <input type="radio" name="tipo" value="anonima" checked>
+            <input type="radio" name="tipo" value="anonima">
             <span class="box" aria-hidden="true"></span>
             Reclamação Anônima
           </label>
@@ -172,6 +186,8 @@
           </label>
           <p class="dica">Alguns dados serão necessários</p>
         </div>
+
+        <p class="erro" id="erro-tipo" role="alert" hidden>Escolha se a reclamação será anônima ou identificada.</p>
 
         <!-- Aparece só se for identificada -->
         <div class="extra" id="extra" hidden>
@@ -258,6 +274,30 @@
     <p class="copy">© Todos os direitos reservados</p>
   </footer>
 
+  <!-- Mapa para marcar o local -->
+  <dialog id="dlg-mapa" class="dlg-mapa" aria-labelledby="mapa-titulo">
+    <div class="dlg-mapa-topo">
+      <h2 id="mapa-titulo">Escolha o local no mapa</h2>
+      <button type="button" class="fechar-mapa" id="mapa-fechar" aria-label="Fechar">&times;</button>
+    </div>
+    <p class="dlg-mapa-dica">Toque no mapa para marcar o local aproximado. Você pode arrastar o pino para ajustar. Se preferir, informe só a rua ou o ponto de referência.</p>
+    <div id="mapa" class="mapa" role="application" aria-label="Mapa de Sobral"></div>
+    <div class="dlg-mapa-botoes">
+      <button type="button" class="btn-sec-mapa" id="mapa-cancelar">Cancelar</button>
+      <button type="button" class="btn-conf-mapa" id="mapa-confirmar" disabled>Confirmar local</button>
+    </div>
+  </dialog>
+
+  <!-- Aviso que aparece ao escolher "Reclamação anônima" -->
+  <dialog id="aviso-anonima" class="modal" aria-labelledby="aviso-titulo" aria-describedby="aviso-texto">
+    <div class="modal-icone info" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="#0a6fd0"/></svg>
+    </div>
+    <h2 id="aviso-titulo">Reclamação anônima</h2>
+    <p id="aviso-texto" class="modal-texto">As reclamações anônimas devem ser acompanhadas através do protocolo e código de acesso!</p>
+    <button type="button" class="enviar modal-encerrar" id="aviso-ok">Entendi</button>
+  </dialog>
+
   <!-- Modal de confirmação -->
   <dialog id="modal" class="modal" aria-labelledby="modal-titulo" aria-describedby="modal-texto">
     <button type="button" class="modal-x" data-fechar aria-label="Fechar">&times;</button>
@@ -299,6 +339,8 @@
   <script src="supabase-config.js"></script>
   <script src="api.js"></script>
   <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="mapa.js"></script>
   <script src="reclamacao.js"></script>
 </body>
 </html>

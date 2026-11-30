@@ -4,7 +4,7 @@ const STATUS = {
 };
 const TIPO = { reclamacao: 'Reclamação', sugestao: 'Sugestão' };
 // Colunas liberadas no banco (o código de acesso protegido fica de fora)
-const COLUNAS = 'id, protocolo, tipo, bairro, rua, referencia, categoria, descricao, status, orgao_id, criada_em';
+const COLUNAS = 'id, protocolo, tipo, bairro, rua, referencia, categoria, descricao, status, orgao_id, criada_em, latitude, longitude';
 
 let todas = [];
 let ordem = { col: 'criada_em', dir: 'desc' };
@@ -137,6 +137,7 @@ async function abrirDetalhe(m) {
   const hist = $('d-hist');
   hist.innerHTML = '<li>Carregando...</li>';
   if (!$('detalhe').open) $('detalhe').showModal();
+  mostrarLocal(m);
 
   const { data, error } = await _db
     .from('historico').select('status, texto, publico, criado_em')

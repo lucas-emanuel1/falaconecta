@@ -29,6 +29,7 @@ button {
 [hidden] {
   display: none !important;
 }
+
 .btn {
   background: var(--azul);
   color: #fff;
@@ -196,6 +197,7 @@ button {
   gap: 60px;
   margin: 22px 0 38px;
 }
+
 .tabela-caixa {
   background: var(--escuro);
   border-radius: 8px;
@@ -357,7 +359,8 @@ td.vazio {
 .hist li {
   position: relative;
   margin-bottom: 12px;
-  font-size: .88rem; }
+  font-size: .88rem;
+}
 .hist li::before {
   content: "";
   position: absolute;
@@ -380,7 +383,7 @@ td.vazio {
   border-radius: 10px;
   margin-left: 6px;
 }
-/* Media Query's */
+
 @media (max-width: 800px) {
   .filtros {
     grid-template-columns: 1fr 1fr;
@@ -443,8 +446,7 @@ td.vazio {
   margin: 10px 0 4px;
   color: #555;
 }
-.acao select,
-.acao textarea {
+.acao select, .acao textarea {
   width: 100%;
   font: inherit;
   font-size: .9rem;
@@ -482,7 +484,8 @@ td.vazio {
 .anexos {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns:
+  repeat(auto-fill, minmax(120px, 1fr));
   gap: 10px;
 }
 .anexos a {
@@ -509,4 +512,23 @@ td.vazio {
   display: block;
   padding: 12px 10px;
   word-break: break-word;
+}
+
+/* Local no mapa */
+.mapa-ver {
+  height: 220px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #d5d8e0;
+}
+.mapa-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: .85rem;
+  color: var(--azul);
+  text-decoration: underline;
+}
+.pino-mapa {
+  background: none;
+  border: 0;
 }
