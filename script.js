@@ -1,10 +1,20 @@
-// Menu
+// Menu hambúrguer (vira X quando aberto)
 const menuBtn = document.getElementById('menu-btn');
 const menu = document.getElementById('menu');
-menuBtn.addEventListener('click', () => {
-  const open = menu.hidden;
-  menu.hidden = !open;
-  menuBtn.setAttribute('aria-expanded', open);
+
+function definirMenu(aberto) {
+  menu.hidden = !aberto;
+  menuBtn.setAttribute('aria-expanded', aberto);
+  menuBtn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+}
+
+menuBtn.addEventListener('click', () => definirMenu(menu.hidden));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !menu.hidden) {
+    definirMenu(false);
+    menuBtn.focus();
+  }
 });
 
 // Acessibilidade: tamanho da fonte e contraste
