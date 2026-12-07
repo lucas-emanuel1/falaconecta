@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <!-- Css -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="notificacoes.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
   <link rel="stylesheet" href="reclamacao.css">
   <link rel="stylesheet" href="mapa.css">
@@ -319,6 +320,11 @@
       <button type="button" class="copiar" data-alvo="m-codigo" aria-label="Copiar código de acesso"><svg class="i-copiar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a9a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
     </div>
 
+    <label class="check-salvar" id="m-salvar-caixa">
+      <input type="checkbox" id="m-salvar" checked>
+      <span>Guardar neste aparelho para eu acompanhar depois <small>(não marque se o aparelho for de outra pessoa ou compartilhado)</small></span>
+    </label>
+
     <button type="button" class="enviar modal-encerrar" data-fechar>Encerrar</button>
   </dialog>
 
@@ -339,6 +345,7 @@
   <script src="supabase-config.js"></script>
   <script src="api.js"></script>
   <script src="script.js"></script>
+  <script src="notificacoes.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script src="mapa.js"></script>
   <script src="reclamacao.js"></script>

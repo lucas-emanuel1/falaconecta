@@ -155,7 +155,7 @@ form.addEventListener('submit', async (e) => {
   if (window.limparLocal) window.limparLocal(); // campos ocultos não são limpos pelo reset
 
   // 2) Abre o modal certo para o tipo escolhido
-  abrirModal(tipo, resposta);
+  abrirModal(tipo, resposta, payload.categoria + ' - ' + payload.bairro);
 });
 
 /* ---------- Modal ---------- */
@@ -174,12 +174,24 @@ const TEXTOS = {
   },
 };
 
-function abrirModal(tipo, { protocolo, codigo }) {
+function abrirModal(tipo, { protocolo, codigo }, titulo) {
   const t = TEXTOS[tipo];
   document.getElementById('modal-titulo').textContent = t.titulo;
   document.getElementById('modal-texto').textContent = t.texto;
   document.getElementById('m-protocolo').textContent = protocolo;
   document.getElementById('m-codigo').textContent = codigo;
+
+  // Guardar neste aparelho (o sino do topo mostra depois). Já vem marcado; a pessoa pode desmarcar.
+  const guardar = document.getElementById('m-salvar');
+  const caixa = document.getElementById('m-salvar-caixa');
+  if (window.Minhas && guardar) {
+    const item = { protocolo, codigo, titulo };
+    guardar.checked = true;
+    window.Minhas.salvar(item);
+    guardar.onchange = () => (guardar.checked ? window.Minhas.salvar(item) : window.Minhas.remover(protocolo));
+  } else if (caixa) {
+    caixa.hidden = true;
+  }
   modal.showModal();
 }
 

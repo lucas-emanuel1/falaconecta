@@ -1,0 +1,61 @@
+/* Sino e "Suas manifestações" */
+.nav-acoes { display: flex; align-items: center; gap: 4px; }
+.sino { position: relative; padding: 8px; color: #222; display: grid; place-items: center; }
+.sino[hidden] { display: none; }
+.sino-badge {
+  position: absolute; top: 2px; right: 2px; width: 17px; height: 17px; border-radius: 50%;
+  background: #d92d20; color: #fff; font-size: .72rem; font-weight: 700; line-height: 1;
+  display: grid; place-items: center; border: 2px solid #fff; box-sizing: content-box;
+}
+.sino-badge[hidden] { display: none; }
+.sino.pulsa svg { animation: sino-balanca 2.4s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes sino-balanca {
+  0%, 60%, 100% { transform: rotate(0); }
+  66% { transform: rotate(14deg); } 74% { transform: rotate(-12deg); }
+  82% { transform: rotate(8deg); }  90% { transform: rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) { .sino.pulsa svg { animation: none; } }
+
+/* Aviso que aponta para o sino */
+.toast-sino {
+  position: fixed; z-index: 50; top: 112px; right: 12px; max-width: min(320px, calc(100vw - 24px));
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  background: #0b57a6; color: #fff; border-radius: 10px; font-size: .88rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+.toast-sino[hidden] { display: none; }
+.toast-sino::before {
+  content: ""; position: absolute; top: -7px; right: 58px; border: 7px solid transparent;
+  border-top: 0; border-bottom-color: #0b57a6;
+}
+.toast-sino button { flex: none; background: #fff; color: #0b57a6; padding: 6px 12px; border-radius: 6px; font-weight: 500; }
+
+/* Janela */
+.dlg-minhas {
+  border: 0; border-radius: 16px; padding: 20px 18px 16px; margin: auto;
+  width: min(94vw, 420px); max-height: 88vh; overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3); font-family: inherit; color: var(--texto);
+}
+.dlg-minhas::backdrop { background: rgba(0, 0, 0, .5); }
+.minhas-topo { display: flex; justify-content: space-between; align-items: center; }
+.minhas-topo h2 { font-size: 1.2rem; font-weight: 500; }
+.minhas-x { font-size: 1.8rem; line-height: 1; color: #555; }
+.minhas-intro { margin: 8px 0 14px; font-size: .88rem; color: #555; }
+.minhas-lista { list-style: none; display: grid; gap: 12px; }
+.minhas-item { background: #f3f7fc; border: 1px solid #d5e3f3; border-radius: 12px; padding: 12px 14px; }
+.minhas-titulo-item { font-weight: 600; font-size: .95rem; margin-bottom: 8px; }
+.minhas-campo { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .9rem; flex-wrap: wrap; }
+.minhas-campo span { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: .5px; }
+.minhas-copiar { margin-left: auto; font-size: .8rem; color: var(--azul); border: 1px solid var(--azul); border-radius: 6px; padding: 3px 10px; background: #fff; }
+.minhas-data { font-size: .78rem; color: #777; margin: 4px 0 10px; }
+.minhas-botoes { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.minhas-acompanhar { background: var(--azul); color: #fff; padding: 8px 18px; border-radius: 8px; font-size: .9rem; }
+.minhas-remover { font-size: .78rem; color: #b42318; text-decoration: underline; }
+.minhas-vazio { text-align: center; color: #777; font-size: .9rem; padding: 14px 0; }
+.minhas-aviso { margin-top: 14px; padding: 10px 12px; background: #fff7e6; border-radius: 8px; font-size: .8rem; color: #6b4a00; }
+
+/* Guardar neste aparelho (modal do protocolo) */
+.check-salvar { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 10px 12px; background: #eef5fc; border-radius: 8px; font-size: .85rem; cursor: pointer; }
+.check-salvar input { margin-top: 3px; flex: none; width: 18px; height: 18px; accent-color: var(--azul); }
+.check-salvar small { display: block; color: #666; margin-top: 2px; }
+.check-salvar[hidden] { display: none; }
