@@ -128,10 +128,13 @@ select:focus {
   flex: none;
   width: 26px;
   height: 26px;
-  border-radius: 6px;
+  border-radius: 50%;
   border: 1px solid #ccc;
   background: #fff;
   position: relative;
+}
+#termosPrivacidade {
+  border-radius: 6px;
 }
 .check input:checked + .box {
   background: var(--roxo);
