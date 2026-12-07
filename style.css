@@ -238,7 +238,6 @@ button {
 .faq h2 {
   font-size: 1.6rem;
   font-weight: 600;
-  color: var(--cinza);
   margin-bottom: 20px;
 }
 .faq-item {
