@@ -174,10 +174,13 @@ const TEXTOS = {
   },
 };
 
-function abrirModal(tipo, { protocolo, codigo }, titulo) {
+function abrirModal(tipo, { protocolo, codigo, emailEnviado }, titulo) {
   const t = TEXTOS[tipo];
   document.getElementById('modal-titulo').textContent = t.titulo;
-  document.getElementById('modal-texto').textContent = t.texto;
+  // Se o email foi enviado de verdade, o texto diz isso; senão, pede para guardar os dados
+  document.getElementById('modal-texto').textContent = (tipo === 'identificada' && emailEnviado)
+    ? 'Enviamos o protocolo e o código de acesso para o seu email. Guarde-os também aqui, para acompanhar o seu processo.'
+    : t.texto;
   document.getElementById('m-protocolo').textContent = protocolo;
   document.getElementById('m-codigo').textContent = codigo;
 

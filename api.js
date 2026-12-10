@@ -37,8 +37,14 @@ async function reduzirImagem(arquivo) {
 const Api = {
   // Salva a manifestação. Devolve { protocolo, codigo }.
   async enviar(dados) {
-    const { data, error } = await _db.rpc('enviar_manifestacao', { p: dados });
-    if (error) throw error;
+    // Passa pela função do servidor, que registra e (se identificada) envia o email.
+    // Devolve { protocolo, codigo, emailEnviado }.
+    const { data, error } = await _db.functions.invoke('enviar-manifestacao', { body: dados });
+    if (error) {
+      let motivo = error.message;
+      try { const corpo = await error.context.json(); if (corpo && corpo.erro) motivo = corpo.erro; } catch { /* mantém a mensagem */ }
+      throw new Error(motivo);
+    }
     return data;
   },
 
