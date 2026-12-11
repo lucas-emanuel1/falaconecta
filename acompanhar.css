@@ -1,4 +1,4 @@
-/* Textos inicial */
+/* Textos de abertura */
 .form-page h1.centro {
   text-align: center;
   margin-bottom: 14px;
@@ -9,7 +9,7 @@
   margin: 0 4px 36px;
 }
 
-/* Campos de entrada */
+/* Campos com borda clara, como no Figma */
 #form input[type="text"] {
   border-color: #ddd;
   background: #fff;
@@ -27,9 +27,7 @@
   border: 1px solid #ddd;
   border-radius: 10px;
 }
-.resultado[hidden] {
-  display: none;
-}
+.resultado[hidden] { display: none; }
 .resultado h2 {
   font-size: 1.15rem;
   font-weight: 500;
@@ -79,15 +77,26 @@
   color: var(--cinza);
 }
 
-body.alto-contraste .resultado {
-  background: #000;
-  border-color: #ff0;
-}
-body.alto-contraste .status {
-  background: #ff0;
-  color: #000;
-}
+body.alto-contraste .resultado { background: #000; border-color: #ff0; }
+body.alto-contraste .status { background: #ff0; color: #000; }
 body.alto-contraste .meta,
-body.alto-contraste .linha time {
-  color: #ddd;
+body.alto-contraste .linha time { color: #ddd; }
+
+/* ===== Avaliação (estrelas) ===== */
+.avaliacao { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e3e6ee; }
+.avaliacao h3 { margin-top: 0; font-size: 1rem; font-weight: 600; }
+.av-sub { font-size: .85rem; color: var(--cinza); margin: 4px 0 10px; }
+.estrelas { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; }
+.estrelas input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.estrelas label { font-size: 2.2rem; line-height: 1; color: #c9ccd6; cursor: pointer; padding: 2px 4px; }
+.estrelas input:checked ~ label,
+.estrelas label:hover,
+.estrelas label:hover ~ label { color: #f5a623; }
+.estrelas input:focus-visible + label { outline: 3px solid #ffbf47; border-radius: 6px; }
+.av-rotulo { display: block; margin: 14px 0 6px; font-size: .9rem; }
+.avaliacao textarea {
+  width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px;
+  border: 1px solid #bbb; border-radius: 8px; resize: vertical; background: #fff;
 }
+.av-lida { font-size: 1.6rem; color: #f5a623; letter-spacing: 2px; margin: 6px 0; }
+.av-comentario-lido { font-size: .9rem; color: #444; white-space: pre-wrap; }

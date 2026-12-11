@@ -101,6 +101,12 @@
     <h3>Andamento</h3>
     <ol class="hist" id="d-hist"></ol>
 
+    <div id="d-avaliacao-area" hidden>
+      <h3>Avaliação do cidadão</h3>
+      <p class="av-lida" id="d-av-estrelas" role="img"></p>
+      <p class="av-comentario-lido" id="d-av-comentario"></p>
+    </div>
+
     <div id="d-acoes" hidden>
       <h3>Ações</h3>
       <p class="acoes-info" id="d-acoes-info" hidden></p>
@@ -116,7 +122,7 @@
 
         <fieldset class="acao">
           <legend>Devolver ao moderador</legend>
-          <label for="a-motivo">Motivo (só a equipe vê)</label>
+          <label for="a-motivo">Motivo</label>
           <textarea id="a-motivo" rows="2" maxlength="500"></textarea>
           <button type="button" class="btn btn-perigo" id="a-devolver">Devolver</button>
         </fieldset>

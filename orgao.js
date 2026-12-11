@@ -133,6 +133,7 @@ async function abrirDetalhe(m) {
   $('d-descricao').textContent = m.descricao || '—';
   prepararAcoes(m);
   carregarAnexos(m);
+  carregarAvaliacao(m);
 
   const hist = $('d-hist');
   hist.innerHTML = '<li>Carregando...</li>';
@@ -193,6 +194,20 @@ async function carregarAnexos(m) {
     lista.appendChild(li);
   });
   area.hidden = lista.children.length === 0;
+}
+
+/* ---------- Avaliação do cidadão (só em manifestações concluídas) ---------- */
+async function carregarAvaliacao(m) {
+  const area = $('d-avaliacao-area');
+  area.hidden = true;
+  if (m.status !== 'concluida') return;
+  const { data } = await _db
+    .from('avaliacoes').select('nota, comentario').eq('manifestacao_id', m.id).maybeSingle();
+  if (!data || atual !== m) return;
+  $('d-av-estrelas').textContent = '★'.repeat(data.nota) + '☆'.repeat(5 - data.nota) + '  (' + data.nota + ' de 5)';
+  $('d-av-estrelas').setAttribute('aria-label', 'Nota ' + data.nota + ' de 5');
+  $('d-av-comentario').textContent = data.comentario || 'Sem comentário.';
+  area.hidden = false;
 }
 
 /* ---------- Ações do órgão ---------- */

@@ -48,6 +48,14 @@ const Api = {
     return data;
   },
 
+  // Avaliação do cidadão (só depois de Concluída). Lança erro com o motivo se não der.
+  async avaliar(protocolo, codigo, nota, comentario) {
+    const { error } = await _db.rpc('avaliar_manifestacao', {
+      p_protocolo: protocolo, p_codigo: codigo, p_nota: nota, p_comentario: comentario || null,
+    });
+    if (error) throw error;
+  },
+
   // Envia os arquivos para o balde privado. Devolve a lista para mandar junto com a manifestação:
   // [{ caminho, nome, tipo, tamanho }]
   async enviarArquivos(arquivos) {

@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <!-- Css -->
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="notificacoes.css">
   <link rel="stylesheet" href="reclamacao.css">
   <link rel="stylesheet" href="acompanhar.css">
 </head>
@@ -19,7 +18,7 @@
   <!-- Acessibilidade -->
   <div class="acessibilidade">
     <a href="#" class="acessibilidade-link">
-      <img src="imagens/acessibilidade.png" width="20" height="20" alt="Ícone Acessibilidade">
+      <img src="imagens/acessibilidade.png" width="20" height="20" alt="Ícone de Acessibilidade">
       Acessibilidade
     </a>
     <button type="button" id="font-minus" aria-label="Diminuir fonte">a-</button>
@@ -46,7 +45,6 @@
     </ul>
   </header>
 
-  <!-- Formulário -->
   <main class="form-page">
     <h1 class="centro">Consulte sua manifestação</h1>
     <p class="sub">Acompanhe o andamento e consulte as atualizações da sua manifestação</p>
@@ -70,19 +68,42 @@
       </fieldset>
     </form>
 
+    <!-- Resultado da consulta -->
     <section class="resultado" id="resultado" aria-live="polite" hidden>
       <h2 id="r-protocolo"></h2>
       <span class="status" id="r-status"></span>
       <p class="meta" id="r-meta"></p>
       <h3>Andamento</h3>
       <ol class="linha" id="r-historico"></ol>
+
+      <!-- Avaliação -->
+      <div class="avaliacao" id="av-form" hidden>
+        <h3>Como foi o atendimento?</h3>
+        <p class="av-sub">Sua opinião ajuda a melhorar os serviços da cidade.</p>
+        <div class="estrelas" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+          <input type="radio" name="nota" id="nota5" value="5"><label for="nota5" title="5 estrelas"><span class="sr-only">5 estrelas</span>★</label>
+          <input type="radio" name="nota" id="nota4" value="4"><label for="nota4" title="4 estrelas"><span class="sr-only">4 estrelas</span>★</label>
+          <input type="radio" name="nota" id="nota3" value="3"><label for="nota3" title="3 estrelas"><span class="sr-only">3 estrelas</span>★</label>
+          <input type="radio" name="nota" id="nota2" value="2"><label for="nota2" title="2 estrelas"><span class="sr-only">2 estrelas</span>★</label>
+          <input type="radio" name="nota" id="nota1" value="1"><label for="nota1" title="1 estrela"><span class="sr-only">1 estrela</span>★</label>
+        </div>
+        <label for="av-comentario" class="av-rotulo">Comentário <small>(opcional)</small></label>
+        <textarea id="av-comentario" maxlength="500" rows="3" placeholder="Conte como foi. Não escreva dados pessoais."></textarea>
+        <p class="erro" id="av-erro" role="alert" hidden></p>
+        <button type="button" class="enviar" id="av-enviar">Enviar avaliação</button>
+      </div>
+      <div class="avaliacao" id="av-obrigado" hidden>
+        <h3>Obrigado pela sua avaliação!</h3>
+        <p class="av-lida" id="av-lida" role="img"></p>
+        <p class="av-comentario-lido" id="av-comentario-lido"></p>
+      </div>
     </section>
   </main>
 
-  <!-- Rodapé -->
+    <!-- Rodapé -->
   <footer class="footer">
     <div class="footer-logo">
-      <img src="imagens/logo.png" alt="">
+      <img src="imagens/logo.png" alt="Logo FalaConecta">
       <div>
         <strong>FalaConecta</strong>
         <span>Sua voz transforma Sobral.</span>
@@ -93,9 +114,9 @@
       <nav aria-label="Sobre nós">
         <h3>Sobre nós</h3>
         <ul>
-          <li><a href="termos.html#privacidade">Política de Privacidade</a></li>
-          <li><a href="termos.html#termos">Termos de Uso</a></li>
-          <li><a href="index.html#faq">Perguntas frequentes</a></li>
+          <li><a href="reclamacao.html">Fazer uma reclamação</a></li>
+          <li><a href="sugestao.html">Fazer uma sugestão</a></li>
+          <li><a href="acompanhar.html">Acompanhar processo</a></li>
         </ul>
       </nav>
 
@@ -124,24 +145,10 @@
     <p class="copy">© Todos os direitos reservados</p>
   </footer>
 
-  <!-- Implementação do v libras widget (gov) -->
-  <div vw class="enabled">
-    <div vw-access-button class="active"></div>
-    <div vw-plugin-wrapper>
-      <div class="vw-plugin-top-wrapper"></div>
-    </div>
-  </div>
-
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-  <script>
-    new window.VLibras.Widget('https://vlibras.gov.br/app');
-  </script>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js"></script>
   <script src="api.js"></script>
   <script src="script.js"></script>
-  <script src="notificacoes.js"></script>
   <script src="acompanhar.js"></script>
 </body>
 </html>

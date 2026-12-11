@@ -4,6 +4,7 @@ const campoCodigo = document.getElementById('codigo');
 const erro = document.getElementById('erro');
 const botao = document.getElementById('botao');
 const resultado = document.getElementById('resultado');
+let consultaAtual = null;   // protocolo e código da consulta em tela (usados para avaliar)
 
 /* ---------- Consulta ---------- */
 // Consulta no servidor (Supabase). Devolve o andamento ou null se protocolo/código não baterem.
@@ -59,6 +60,7 @@ form.addEventListener('submit', async (e) => {
       mostrarErro('Protocolo ou código de acesso incorretos.');
       return;
     }
+    consultaAtual = { protocolo, codigo };
     mostrarResultado(m);
   } catch (err) {
     console.error(err);
@@ -88,6 +90,7 @@ function mostrarResultado(m) {
     lista.appendChild(li);
   });
 
+  prepararAvaliacao(m);
   resultado.hidden = false;
   resultado.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -96,6 +99,56 @@ function mostrarResultado(m) {
 [campoProtocolo, campoCodigo].forEach((c) =>
   c.addEventListener('input', () => { c.classList.remove('invalido'); erro.hidden = true; })
 );
+
+/* ---------- Avaliação (estrelas + comentário) ---------- */
+const porId = (id) => document.getElementById(id);
+
+function mostrarObrigado(nota, comentario) {
+  porId('av-lida').textContent = '★'.repeat(nota) + '☆'.repeat(5 - nota);
+  porId('av-lida').setAttribute('aria-label', 'Sua nota: ' + nota + ' de 5 estrelas');
+  porId('av-comentario-lido').textContent = comentario || '';
+  porId('av-form').hidden = true;
+  porId('av-obrigado').hidden = false;
+}
+
+function prepararAvaliacao(m) {
+  porId('av-form').hidden = true;
+  porId('av-obrigado').hidden = true;
+  if (m.status !== 'Concluída') return;                  // só depois de concluída
+  if (m.avaliacao) { mostrarObrigado(m.avaliacao.nota, m.avaliacao.comentario); return; }
+  document.querySelectorAll('input[name="nota"]').forEach((i) => { i.checked = false; });
+  porId('av-comentario').value = '';
+  porId('av-erro').hidden = true;
+  porId('av-form').hidden = false;
+}
+
+porId('av-enviar').addEventListener('click', async () => {
+  const marcada = document.querySelector('input[name="nota"]:checked');
+  const aviso = porId('av-erro');
+  aviso.hidden = true;
+  if (!marcada) { aviso.textContent = 'Escolha de 1 a 5 estrelas.'; aviso.hidden = false; return; }
+  if (!consultaAtual) return;
+
+  const botaoAv = porId('av-enviar');
+  const nota = Number(marcada.value);
+  const comentario = porId('av-comentario').value.trim();
+  botaoAv.disabled = true;
+  botaoAv.textContent = 'Enviando...';
+  try {
+    await Api.avaliar(consultaAtual.protocolo, consultaAtual.codigo, nota, comentario);
+    mostrarObrigado(nota, comentario);
+  } catch (err) {
+    const msg = String(err && err.message);
+    aviso.textContent = msg.includes('ja_avaliada') ? 'Esta manifestação já foi avaliada.'
+      : msg.includes('limite_excedido') ? 'Muitas tentativas em pouco tempo. Tente mais tarde.'
+      : msg.includes('nao_concluida') ? 'A avaliação só é liberada depois que a manifestação for concluída.'
+      : 'Não foi possível enviar a avaliação agora. Tente novamente.';
+    aviso.hidden = false;
+  } finally {
+    botaoAv.disabled = false;
+    botaoAv.textContent = 'Enviar avaliação';
+  }
+});
 
 // Veio do sino ("Suas manifestações"): preenche os campos e consulta sozinho
 try {
