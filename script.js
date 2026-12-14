@@ -1,4 +1,4 @@
-// Menu hambúrguer (vira X quando aberto)
+// Menu hambúrguer
 const menuBtn = document.getElementById('menu-btn');
 const menu = document.getElementById('menu');
 
@@ -17,7 +17,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Acessibilidade: tamanho da fonte e contraste
+// Acessibilidade
 const root = document.documentElement;
 let fontPct = 100;
 const setFont = (v) => {
