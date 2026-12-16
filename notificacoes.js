@@ -1,17 +1,15 @@
-/* Minhas manifestações neste aparelho: sino no topo + janela com protocolo e código.
-   Tudo fica SÓ no navegador da pessoa (localStorage). Nada daqui vai para o servidor
-   e o aparelho não é identificado de nenhuma forma. */
+/* Minhas manifestações neste aparelho */
 (() => {
   const CHAVE = 'fc_minhas_v1';
-  const MAX = 10;                       // guarda as 10 mais recentes
+  const MAX = 10;
 
   const ler = () => {
     try { const v = JSON.parse(localStorage.getItem(CHAVE) || '[]'); return Array.isArray(v) ? v : []; }
     catch { return []; }
   };
-  const gravar = (lista) => { try { localStorage.setItem(CHAVE, JSON.stringify(lista.slice(0, MAX))); } catch { /* modo privado */ } };
+  const gravar = (lista) => { try { localStorage.setItem(CHAVE, JSON.stringify(lista.slice(0, MAX))); } catch {  } };
 
-  /* ---------- API usada pelas outras páginas ---------- */
+  /* API usada pelas outras páginas */
   window.Minhas = {
     listar: ler,
     salvar(item) {
@@ -26,7 +24,7 @@
     remover(protocolo) { gravar(ler().filter((x) => x.protocolo !== protocolo)); desenhar(); },
   };
 
-  /* ---------- Sino no topo (só em páginas com menu) ---------- */
+  /* Sino no topo */
   const nav = document.querySelector('.nav');
   const btnMenu = document.getElementById('menu-btn');
   let sino, badge, dlg, listaEl, toast;
@@ -42,9 +40,9 @@
       '<span class="sino-badge" hidden aria-hidden="true">!</span>';
     badge = sino.querySelector('.sino-badge');
     nav.insertBefore(acoes, btnMenu);
-    acoes.append(sino, btnMenu);          // o botão do menu continua funcionando (só mudou de lugar)
+    acoes.append(sino, btnMenu);
 
-    /* ---------- Janela "Suas manifestações" ---------- */
+    /* Janela "Suas manifestações" */
     dlg = document.createElement('dialog');
     dlg.className = 'dlg-minhas';
     dlg.setAttribute('aria-labelledby', 'minhas-titulo');
@@ -77,7 +75,7 @@
     if (!dlg.open) dlg.showModal();
   }
 
-  /* ---------- Desenho ---------- */
+  /* Desenho */
   function desenhar() {
     if (!sino) return;
     const lista = ler();
@@ -129,7 +127,7 @@
       const acompanhar = document.createElement('button');
       acompanhar.type = 'button'; acompanhar.className = 'minhas-acompanhar'; acompanhar.textContent = 'Acompanhar';
       acompanhar.addEventListener('click', () => {
-        try { sessionStorage.setItem('fc_prefill', JSON.stringify({ protocolo: m.protocolo, codigo: m.codigo })); } catch { /* segue sem preencher */ }
+        try { sessionStorage.setItem('fc_prefill', JSON.stringify({ protocolo: m.protocolo, codigo: m.codigo })); } catch {  }
         window.location.href = 'acompanhar.html';
       });
       const remover = document.createElement('button');
@@ -146,12 +144,12 @@
     });
   }
 
-  /* ---------- Início: mostra o sino e, se houver manifestação nova, o aviso ---------- */
+  /* Início: mostra o sino e, se houver manifestação nova, o aviso */
   function iniciar() {
     desenhar();
     if (!toast) return;
     const lista = ler();
-    if (lista.some((x) => x.novo && !x.avisado) && !document.getElementById('modal')) { // não aparece por cima do modal do formulário
+    if (lista.some((x) => x.novo && !x.avisado) && !document.getElementById('modal')) {
       toast.hidden = false;
       gravar(lista.map((x) => ({ ...x, avisado: true })));
       setTimeout(() => { toast.hidden = true; }, 9000);

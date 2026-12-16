@@ -3,7 +3,7 @@ const STATUS = {
   em_atendimento: 'Em atendimento', concluida: 'Concluída', arquivada: 'Arquivada',
 };
 const TIPO = { reclamacao: 'Reclamação', sugestao: 'Sugestão' };
-// Colunas liberadas no banco (o código de acesso protegido fica de fora)
+// Colunas liberadas no banco
 const COLUNAS = 'id, protocolo, tipo, bairro, rua, referencia, categoria, descricao, status, orgao_id, criada_em, latitude, longitude';
 
 let todas = [];
@@ -13,7 +13,7 @@ let atual = null;
 const $ = (id) => document.getElementById(id);
 const fmt = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
-/* ---------- Proteção: só usuário de órgão logado ---------- */
+/* Proteção: só usuário de órgão logado */
 async function iniciar() {
   const { data: { session } } = await _db.auth.getSession();
   if (!session) return sair();
@@ -35,7 +35,7 @@ async function sair() {
 }
 $('sair').addEventListener('click', sair);
 
-/* ---------- Dados (o banco já entrega só o que é deste órgão) ---------- */
+/* Dados (o banco já entrega só o que é deste órgão) */
 async function carregar() {
   const { data, error } = await _db
     .from('manifestacoes').select(COLUNAS).order('criada_em', { ascending: false }).limit(500);
@@ -112,7 +112,7 @@ $('btn-filtrar').addEventListener('click', desenhar);
 $('btn-limpar').addEventListener('click', () => { $('filtros').reset(); $('busca').value = ''; desenhar(); });
 $('busca').addEventListener('input', desenhar);
 
-/* ---------- Detalhes ---------- */
+/* Detalhes */
 function linhas(dl, pares) {
   dl.innerHTML = '';
   pares.forEach(([k, v]) => {
@@ -159,7 +159,7 @@ async function abrirDetalhe(m) {
 $('d-fechar').addEventListener('click', () => $('detalhe').close());
 $('detalhe').addEventListener('click', (e) => { if (e.target === $('detalhe')) $('detalhe').close(); });
 
-/* ---------- Fotos e anexos (links temporários: o balde é privado) ---------- */
+/* Fotos e anexos */
 async function carregarAnexos(m) {
   const area = $('d-anexos-area');
   const lista = $('d-anexos');
@@ -170,7 +170,6 @@ async function carregarAnexos(m) {
     .from('anexos').select('caminho, nome, tipo').eq('manifestacao_id', m.id).order('id');
   if (error || !data.length || atual !== m) return;
 
-  // Links que expiram em 5 minutos; só quem tem permissão consegue gerar
   const { data: links, error: erroLinks } = await _db.storage
     .from('anexos').createSignedUrls(data.map((a) => a.caminho), 300);
   if (erroLinks || atual !== m) return;
@@ -196,7 +195,7 @@ async function carregarAnexos(m) {
   area.hidden = lista.children.length === 0;
 }
 
-/* ---------- Avaliação do cidadão (só em manifestações concluídas) ---------- */
+/* Avaliação do cidadão */
 async function carregarAvaliacao(m) {
   const area = $('d-avaliacao-area');
   area.hidden = true;
@@ -210,7 +209,7 @@ async function carregarAvaliacao(m) {
   area.hidden = false;
 }
 
-/* ---------- Ações do órgão ---------- */
+/* Ações do órgão */
 function prepararAcoes(m) {
   $('a-erro').hidden = true;
   $('d-acoes').hidden = false;
@@ -252,7 +251,7 @@ async function executarAcao(botao, funcao, params, confirmacao) {
   const id = atual.id;
   await carregar();
   const atualizada = todas.find((x) => x.id === id);
-  if (atualizada) abrirDetalhe(atualizada); else $('detalhe').close(); // devolvida: sai da lista
+  if (atualizada) abrirDetalhe(atualizada); else $('detalhe').close();
 }
 
 $('a-iniciar').addEventListener('click', (e) =>
