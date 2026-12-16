@@ -4,13 +4,13 @@ const campoCodigo = document.getElementById('codigo');
 const erro = document.getElementById('erro');
 const botao = document.getElementById('botao');
 const resultado = document.getElementById('resultado');
-let consultaAtual = null;   // protocolo e código da consulta em tela (usados para avaliar)
+let consultaAtual = null;
 
-/* ---------- Consulta ---------- */
-// Consulta no servidor (Supabase). Devolve o andamento ou null se protocolo/código não baterem.
+/* Consulta */
+// Consulta no servidor. Devolve o andamento ou null se protocolo/código não baterem.
 const consultar = (protocolo, codigo) => Api.consultar(protocolo, codigo);
 
-/* ---------- Normalização e validação ---------- */
+/* Normalização e validação */
 const normalizarProtocolo = (v) => v.trim().toUpperCase();
 function normalizarCodigo(v) {
   const limpo = v.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -22,7 +22,7 @@ const codigoValido = (c) => /^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c);
 const mostrarErro = (msg) => { erro.textContent = msg; erro.hidden = false; };
 const fmt = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
-/* ---------- Envio ---------- */
+/* Envio */
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   erro.hidden = true;
@@ -56,7 +56,6 @@ form.addEventListener('submit', async (e) => {
   try {
     const m = await consultar(protocolo, codigo);
     if (!m) {
-      // Mesma mensagem para protocolo errado ou código errado (não revela qual falhou)
       mostrarErro('Protocolo ou código de acesso incorretos.');
       return;
     }
@@ -80,7 +79,7 @@ function mostrarResultado(m) {
 
   const lista = document.getElementById('r-historico');
   lista.innerHTML = '';
-  [...m.historico].reverse().forEach((h) => { // mais recente primeiro
+  [...m.historico].reverse().forEach((h) => {
     const li = document.createElement('li');
     const forte = document.createElement('strong');
     forte.textContent = h.status;
@@ -100,7 +99,7 @@ function mostrarResultado(m) {
   c.addEventListener('input', () => { c.classList.remove('invalido'); erro.hidden = true; })
 );
 
-/* ---------- Avaliação (estrelas + comentário) ---------- */
+/* Avaliação */
 const porId = (id) => document.getElementById(id);
 
 function mostrarObrigado(nota, comentario) {
@@ -114,7 +113,7 @@ function mostrarObrigado(nota, comentario) {
 function prepararAvaliacao(m) {
   porId('av-form').hidden = true;
   porId('av-obrigado').hidden = true;
-  if (m.status !== 'Concluída') return;                  // só depois de concluída
+  if (m.status !== 'Concluída') return;
   if (m.avaliacao) { mostrarObrigado(m.avaliacao.nota, m.avaliacao.comentario); return; }
   document.querySelectorAll('input[name="nota"]').forEach((i) => { i.checked = false; });
   porId('av-comentario').value = '';
@@ -160,4 +159,6 @@ try {
     campoCodigo.value = d.codigo || '';
     form.requestSubmit();
   }
-} catch { /* sem preenchimento automático */ }
+} catch {
+  
+}

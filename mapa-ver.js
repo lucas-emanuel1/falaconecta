@@ -1,4 +1,4 @@
-/* Mostra o local marcado pelo cidadão nos painéis da equipe (Leaflet + OpenStreetMap). */
+/* Leaflet + OpenStreetMap. */
 let _mapaVer = null, _pinoVer = null;
 
 function mostrarLocal(m) {
@@ -25,5 +25,5 @@ function mostrarLocal(m) {
     _pinoVer.setLatLng(pos);
     _mapaVer.setView(pos, 17);
   }
-  setTimeout(() => _mapaVer.invalidateSize(), 80);   // a janela acabou de abrir
+  setTimeout(() => _mapaVer.invalidateSize(), 80);
 }

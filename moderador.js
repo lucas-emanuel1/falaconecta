@@ -3,19 +3,19 @@ const STATUS = {
   em_atendimento: 'Em atendimento', concluida: 'Concluída', arquivada: 'Arquivada',
 };
 const TIPO = { reclamacao: 'Reclamação', sugestao: 'Sugestão' };
-// Colunas liberadas no banco (o código de acesso protegido fica de fora)
+// Colunas liberadas no banco
 const COLUNAS = 'id, protocolo, tipo, identificada, bairro, rua, referencia, categoria, descricao, foto_path, status, orgao_id, motivo_arquivamento, criada_em, latitude, longitude';
 
-let todas = [];                 // tudo que veio do banco
+let todas = [];
 let ordem = { col: 'criada_em', dir: 'desc' };
-let atual = null;               // manifestação aberta nos detalhes
-let orgaos = [];                // órgãos cadastrados (para encaminhar)
+let atual = null;
+let orgaos = [];
 
 const $ = (id) => document.getElementById(id);
 const fmt = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 const tipoTexto = (m) => TIPO[m.tipo] + (m.tipo === 'reclamacao' ? (m.identificada ? ' (identificada)' : ' (anônima)') : '');
 
-/* ---------- Proteção da página: só moderador logado ---------- */
+/* Proteção da página: só moderador logado */
 async function iniciar() {
   const { data: { session } } = await _db.auth.getSession();
   if (!session) return sair();
@@ -36,7 +36,7 @@ async function sair() {
 }
 $('sair').addEventListener('click', sair);
 
-/* ---------- Dados ---------- */
+/* Dados */
 async function carregar() {
   const { data, error } = await _db
     .from('manifestacoes')
@@ -59,13 +59,13 @@ function preencherFiltros() {
   [['f-bairro', 'bairro'], ['f-categoria', 'categoria']].forEach(([id, campo]) => {
     const sel = $(id);
     const atual = sel.value;
-    sel.length = 1; // mantém só o "Selecione"
+    sel.length = 1;
     unicos(campo).forEach((v) => sel.add(new Option(v, v)));
     sel.value = atual;
   });
 }
 
-/* ---------- Filtro, busca e ordem ---------- */
+/* Filtro, busca e ordem */
 function filtradas() {
   const f = {
     tipo: $('f-tipo').value, bairro: $('f-bairro').value,
@@ -147,7 +147,7 @@ $('btn-limpar').addEventListener('click', () => {
 });
 $('busca').addEventListener('input', desenhar);
 
-/* ---------- Detalhes ---------- */
+/* Detalhes */
 function linhas(dl, pares) {
   dl.innerHTML = '';
   pares.forEach(([k, v]) => {
@@ -200,7 +200,7 @@ async function abrirDetalhe(m) {
 $('d-fechar').addEventListener('click', () => $('detalhe').close());
 $('detalhe').addEventListener('click', (e) => { if (e.target === $('detalhe')) $('detalhe').close(); });
 
-/* ---------- Fotos e anexos (links temporários: o balde é privado) ---------- */
+/* Fotos e anexos */
 async function carregarAnexos(m) {
   const area = $('d-anexos-area');
   const lista = $('d-anexos');
@@ -237,7 +237,7 @@ async function carregarAnexos(m) {
   area.hidden = lista.children.length === 0;
 }
 
-/* ---------- Avaliação do cidadão (só em manifestações concluídas) ---------- */
+/* Avaliação do cidadão */
 async function carregarAvaliacao(m) {
   const area = $('d-avaliacao-area');
   area.hidden = true;
@@ -251,7 +251,7 @@ async function carregarAvaliacao(m) {
   area.hidden = false;
 }
 
-/* ---------- Ações do moderador ---------- */
+/* Ações do moderador */
 async function carregarOrgaos() {
   const { data, error } = await _db
     .from('orgaos').select('id, nome, categorias').eq('ativo', true).order('nome');

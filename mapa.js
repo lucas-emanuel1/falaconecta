@@ -1,12 +1,11 @@
-/* Seletor de local no mapa (Leaflet + OpenStreetMap). Fica dentro de uma janela
-   para o dedo não "prender" a rolagem da página no celular. */
+/* Seletor de local no mapa (Leaflet + OpenStreetMap).*/
 (() => {
   const campo = document.getElementById('campo-mapa');
   if (!campo) return;
-  if (typeof L === 'undefined') { campo.hidden = true; return; } // sem Leaflet, o mapa some e o formulário segue normal
+  if (typeof L === 'undefined') { campo.hidden = true; return; }
 
-  const CENTRO = [-3.6886, -40.3497];                 // Sobral
-  const LIMITES = [[-4.2, -40.9], [-3.2, -39.8]];     // mesma região aceita pelo servidor (mapa.sql)
+  const CENTRO = [-3.6886, -40.3497];
+  const LIMITES = [[-4.2, -40.9], [-3.2, -39.8]];
   const $ = (id) => document.getElementById(id);
   const dlg = $('dlg-mapa');
   const confirmar = $('mapa-confirmar');
@@ -41,9 +40,9 @@
   function abrir() {
     dlg.showModal();
     iniciar();
-    setTimeout(() => {                                // o mapa precisa saber o tamanho real da janela
+    setTimeout(() => {
       mapa.invalidateSize();
-      if (salvo) { marcar(salvo); mapa.setView(salvo, 17); }       // reabre no ponto já escolhido
+      if (salvo) { marcar(salvo); mapa.setView(salvo, 17); }
       else if (pino) { mapa.removeLayer(pino); pino = null; atual = null; confirmar.disabled = true; mapa.setView(CENTRO, 14); }
     }, 80);
   }
@@ -62,5 +61,5 @@
   confirmar.addEventListener('click', () => { salvo = atual; aplicar(); dlg.close(); });
   $('btn-mapa-remover').addEventListener('click', () => { salvo = null; aplicar(); });
 
-  window.limparLocal = () => { salvo = null; aplicar(); };   // chamado depois de enviar o formulário
+  window.limparLocal = () => { salvo = null; aplicar(); };
 })();
